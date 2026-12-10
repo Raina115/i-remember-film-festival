@@ -375,7 +375,9 @@ export default function Collection() {
             </p>
           </div>
           <div className="sm:col-span-4 sm:col-start-6 sm:pl-6">
-            <p className="f-serif text-[1.05rem] italic leading-snug text-white/80 sm:text-[1.2rem]">{film.curatorial}</p>
+            <p className="f-serif text-[1.05rem] italic leading-snug text-white/80 sm:text-[1.2rem]">
+              {film.collectionText ?? film.curatorial}
+            </p>
           </div>
           <div className="flex items-center justify-between gap-6 sm:col-span-3 sm:col-start-10 sm:flex-col sm:items-end sm:justify-end sm:gap-5">
             <a href={`#/film/${film.slug}`} className="label u-link whitespace-nowrap text-white">

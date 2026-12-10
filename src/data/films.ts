@@ -44,6 +44,7 @@ export type Film = {
   runtime: string;
   hoverLine: string;
   curatorial: string;
+  collectionText?: string;
   intro: string;
   reflection: string;
   pull: string;
@@ -126,11 +127,13 @@ export const films: Film[] = [
     runtime: "105 min",
     hoverLine: "Remember me, through the Mexican tradition of Día de los Muertos.",
     curatorial:
-      "— Peter Bradshaw, The Guardian.",
+      "A Hollywood animated fantasy rooted in Mexican traditions, following a young boy’s journey into the Land of the Dead to rediscover his family's history.",
+    collectionText:
+      "An animated film with a unique Mexican cultural flavor. “The Land of the Dead is not the same as eternity. These vivified skeletons beyond the grave exist there only as long as someone back on Earth remembers them.” — Peter Bradshaw, The Guardian",
     intro:
       "Inspired by Mexico’s Día de los Muertos (Day of the Dead), Coco explores how memories keep loved ones connected to the living. Through Miguel’s journey into the Land of the Dead, the film presents family altars, photographs, marigold bridges, and music as symbols of remembrance. These traditions allow families to honour the deceased and pass their stories across generations. The film suggests that death does not end a relationship; being forgotten is the real loss.",
     reflection:
-      "”The Land of the Dead is not the same as eternity. These vivified skeletons beyond the grave exist there only as long as someone back on Earth remembers them.“",
+      "“The Land of the Dead is not the same as eternity. These vivified skeletons beyond the grave exist there only as long as someone back on Earth remembers them.”",
     pull: "Remember me.",
     credits: [
       ["Director", "Lee Unkrich"],
