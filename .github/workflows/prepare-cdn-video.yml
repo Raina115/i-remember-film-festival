@@ -1,0 +1,60 @@
+name: Prepare CDN Web Trailer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Create web trailer under jsDelivr limit
+        run: |
+          ffmpeg -hide_banner -loglevel error -y \
+            -i public/media/festival-trailer.mp4 \
+            -map 0:v:0 \
+            -map 0:a:0 \
+            -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \
+            -r 30 \
+            -c:v libx264 \
+            -preset slow \
+            -profile:v main \
+            -level 3.1 \
+            -b:v 1050k \
+            -maxrate 1200k \
+            -bufsize 2400k \
+            -g 60 \
+            -keyint_min 60 \
+            -sc_threshold 0 \
+            -c:a aac \
+            -b:a 96k \
+            -ac 2 \
+            -movflags +faststart \
+            public/media/festival-trailer-cdn.mp4
+          size=$(stat -c%s public/media/festival-trailer-cdn.mp4)
+          if [ "$size" -ge 20000000 ]; then
+            echo "CDN trailer is too large: $size bytes"
+            exit 1
+          fi
+
+      - name: Commit generated web trailer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media/festival-trailer-cdn.mp4
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Add CDN-optimized web trailer"
+          git push
