@@ -29,7 +29,7 @@ export const trailer = {
  * play button. Leave empty to keep the GitHub/jsDelivr file.
  */
 export const bilibili = {
-  bvid: "",
+  bvid: "BV1kGCHzdEQv",
 };
 
 /**
