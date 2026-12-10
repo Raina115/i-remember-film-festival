@@ -2,6 +2,7 @@ import { films } from "@/data/films";
 import { Poster } from "@/components/Poster";
 import { Reveal } from "@/components/Reveal";
 import { Trailer } from "@/components/Trailer";
+import { bilibili } from "@/config/media";
 
 /**
  * LEVEL 01 — HOMEPAGE · Option A "Editorial Cover" (recommended, now live)
@@ -172,6 +173,11 @@ export default function Home() {
             <p className="f-serif mt-6 max-w-[16rem] text-lg italic leading-snug text-white/60">
               Minutes with five ways of saying goodbye. Click to begin an immersive experience.
             </p>
+            {bilibili.bvid && (
+              <p className="label mt-8 max-w-[16rem] border-l-2 border-[#f08a4b] pl-3 text-[#f08a4b]">
+                Click to play on Bilibili · Adjust quality
+              </p>
+            )}
           </Reveal>
           <Reveal variant="rv-fade" className="sm:col-span-9" delay={0.1}>
             <div className="shadow-[0_50px_120px_-40px_rgba(0,0,0,1)]">
