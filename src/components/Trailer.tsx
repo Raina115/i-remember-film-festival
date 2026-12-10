@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { trailer } from "@/config/media";
+import { bilibili, trailer } from "@/config/media";
 
 /**
  * Official Festival Trailer — cinematic 16:9 frame.
@@ -16,6 +16,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
   const [hasPlayed, setHasPlayed] = useState(false);
   const [starting, setStarting] = useState(false);
   const [inView, setInView] = useState(false);
+  const [biliActive, setBiliActive] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -53,6 +54,11 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
   }, [inView]);
 
   const play = useCallback(async () => {
+    if (bilibili.bvid) {
+      setStarting(true);
+      setBiliActive(true);
+      return;
+    }
     const v = vid.current;
     if (!v || starting) return;
     setStarting(true);
@@ -129,6 +135,20 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
         <source src={trailer.webm} type="video/webm" />
       </video>
 
+      {biliActive && bilibili.bvid && (
+        <iframe
+          className="absolute inset-0 z-[1] h-full w-full"
+          src={`https://player.bilibili.com/player.html?bvid=${bilibili.bvid}&autoplay=1&danmaku=0&high_quality=1`}
+          title={trailer.label}
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          onLoad={() => {
+            setStarting(false);
+            setHasPlayed(true);
+          }}
+        />
+      )}
+
       {/* poster layer */}
       <button
         type="button"
@@ -193,7 +213,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
       )}
 
       {/* minimal controls */}
-      {!showPoster && (
+      {!showPoster && !biliActive && (
         <div
           className={`trailer-ui absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white sm:px-6 ${uiVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
         >

@@ -23,6 +23,16 @@ export const trailer = {
 };
 
 /**
+ * Optional Bilibili playback. Upload the festival trailer to Bilibili, paste
+ * the BV id below, and the player switches to Bilibili's CDN (fast in
+ * mainland China, full upload quality) while keeping this page's poster and
+ * play button. Leave empty to keep the GitHub/jsDelivr file.
+ */
+export const bilibili = {
+  bvid: "",
+};
+
+/**
  * Immutable media commit served by jsDelivr. The matching `media-v1` Git tag
  * records this version in the repository. Update both values when images change.
  */
