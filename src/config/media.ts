@@ -20,5 +20,11 @@ export const trailer = {
   runtimeNote: "Trailer",
 };
 
-/** Base folder for every film's images: public/images/films/<slug>/<file> */
-export const filmImageBase = "./images/films";
+/**
+ * Immutable media commit served by jsDelivr. The matching `media-v1` Git tag
+ * records this version in the repository. Update both values when images change.
+ */
+const mediaCommit = "06bb01a1ff8e212ff5e76df7f71af4fefb4397f5";
+
+/** Base folder for every film's image in the pinned CDN commit. */
+export const filmImageBase = `https://cdn.jsdelivr.net/gh/Raina115/i-remember-film-festival@${mediaCommit}/public/images/films`;
