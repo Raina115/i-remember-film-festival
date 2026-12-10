@@ -74,7 +74,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
       <video
         ref={vid}
         className={`absolute inset-0 h-full w-full bg-black object-contain transition-opacity duration-1000 ${videoReady && !missing ? "opacity-100" : "opacity-0"}`}
-        preload="auto"
+        preload="metadata"
         playsInline
         onClick={toggle}
         onPlay={() => {

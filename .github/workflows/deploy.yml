@@ -21,34 +21,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Optimize trailer for web streaming
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -hide_banner -loglevel error -y \
-            -i public/media/festival-trailer.mp4 \
-            -map 0:v:0 \
-            -map 0:a:0 \
-            -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \
-            -r 30 \
-            -c:v libx264 \
-            -preset medium \
-            -profile:v main \
-            -level 4.0 \
-            -b:v 2000k \
-            -maxrate 2200k \
-            -bufsize 4400k \
-            -g 60 \
-            -keyint_min 60 \
-            -sc_threshold 0 \
-            -c:a aac \
-            -b:a 128k \
-            -ac 2 \
-            -movflags +faststart \
-            public/media/festival-trailer.faststart.mp4
-          mv public/media/festival-trailer.faststart.mp4 \
-            public/media/festival-trailer.mp4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -61,6 +33,12 @@ jobs:
 
       - name: Build website
         run: npm run build
+
+      - name: Keep heavy video files out of the Pages artifact
+        run: |
+          rm -f dist/media/festival-trailer.mp4
+          rm -f dist/media/festival-trailer-cdn.mp4
+          rm -f dist/media/festival-trailer.webm
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

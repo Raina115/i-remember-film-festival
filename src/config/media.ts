@@ -1,19 +1,21 @@
 /**
  * FESTIVAL TRAILER — asset locations
  * ---------------------------------------------------------------------------
- * Drop your files into /public and they are picked up automatically:
+ * Large media is delivered from jsDelivr because GitHub Pages throttles video
+ * transfers. The heavy source file stays in the repository; the workflow in
+ * .github/workflows/prepare-cdn-video.yml generates the web copy the browser
+ * actually streams.
  *
- *   public/media/festival-trailer.mp4                  (H.264 / AAC)
- *   public/media/festival-trailer.webm                 (optional, VP9 / Opus)
- *   public/images/festival-trailer-poster.jpg          (16:9, ≥ 1920 × 1080)
+ *   public/media/festival-trailer.mp4          (source, H.264 / AAC)
+ *   public/media/festival-trailer-cdn.mp4      (generated 720p web copy)
+ *   public/images/festival-trailer-poster.jpg  (16:9, ≥ 1920 × 1080)
  *
- * The poster and the video are independent: you can replace either one alone.
- * To use different file names, edit the three strings below — nothing else.
- *
- * Paths are relative (./) so the site works from any sub-folder.
+ * To regenerate the web copy, bump .github/cdn-video-trigger and push.
  */
+const videoCommit = "c7315ebc88b7f0fab1520b8ac5f04017f147ea15";
+
 export const trailer = {
-  mp4: "./media/festival-trailer.mp4",
+  mp4: `https://cdn.jsdelivr.net/gh/Raina115/i-remember-film-festival@${videoCommit}/public/media/festival-trailer-cdn.mp4`,
   webm: "./media/festival-trailer.webm",
   poster: "./images/festival-trailer-poster.jpg",
   label: "Official Festival Trailer",
