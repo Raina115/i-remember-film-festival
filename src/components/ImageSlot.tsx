@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { filmImageBase } from "@/config/media";
 import type { Film, Slot } from "@/data/films";
 import { Reveal } from "./Reveal";
@@ -43,6 +43,14 @@ export function ImageSlot({
   const src = slotPath(film, slot);
   const [ok, setOk] = useState<boolean | null>(null);
 
+  useEffect(() => {
+    setOk(null);
+    const img = new Image();
+    img.onload = () => setOk(true);
+    img.onerror = () => setOk(false);
+    img.src = src;
+  }, [src]);
+
   const h = hash(film.slug + slot.id);
   const [c1, c2, c3] = tone ?? film.theme.ph;
   const ang = 20 + (h % 300);
@@ -57,21 +65,15 @@ export function ImageSlot({
       data-file={slot.file}
     >
       <div className="slot-img absolute inset-0">
-        {ok !== false && (
+        {ok ? (
           <img
             src={src}
             alt={slot.caption ?? slot.title}
-            loading={index === 1 ? "eager" : "lazy"}
-            fetchPriority={index === 1 ? "high" : "auto"}
-            decoding="async"
-            onLoad={() => setOk(true)}
-            onError={() => setOk(false)}
-            className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${ok ? "opacity-100" : "opacity-0"}`}
+            className="h-full w-full"
             style={{ objectFit: fit, objectPosition: position }}
             draggable={false}
           />
-        )}
-        {ok !== true && (
+        ) : (
           <div
             className="relative h-full w-full"
             style={{

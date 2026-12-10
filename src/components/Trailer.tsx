@@ -32,6 +32,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
   const play = useCallback(async () => {
     const v = vid.current;
     if (!v) return;
+    setStarted(true);
     try {
       await v.play();
     } catch {
@@ -73,12 +74,10 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
       <video
         ref={vid}
         className={`absolute inset-0 h-full w-full bg-black object-contain transition-opacity duration-1000 ${videoReady && !missing ? "opacity-100" : "opacity-0"}`}
-        poster={trailer.poster}
-        preload="none"
+        preload="auto"
         playsInline
         onClick={toggle}
         onPlay={() => {
-          setStarted(true);
           setPlaying(true);
           wake();
         }}
@@ -97,8 +96,8 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
           if (e.currentTarget.error) setMissing(true);
         }}
       >
-        <source src={trailer.mp4} type="video/mp4" />
         <source src={trailer.webm} type="video/webm" />
+        <source src={trailer.mp4} type="video/mp4" />
       </video>
 
       {/* poster layer */}

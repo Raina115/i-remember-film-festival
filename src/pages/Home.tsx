@@ -55,7 +55,7 @@ export default function Home() {
               style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}vw`, height: `${s.h}vh`, animationDelay: `${s.d}s` }}
             >
               <div className="h-full w-full overflow-hidden" style={{ containerType: "inline-size" }}>
-                <Poster film={films[i]} className="saturate-[0.85]" priority />
+                <Poster film={films[i]} className="saturate-[0.85]" />
                 <div className="absolute inset-0 bg-black/25" />
               </div>
               <p className="label mt-2 !text-[0.55rem] text-white/45">
@@ -73,7 +73,7 @@ export default function Home() {
               style={{ left: `${[8, 42, 68][i]}%`, top: `${[16, 25, 14][i]}%`, width: `${[30, 24, 26][i]}vw`, height: `${[26, 20, 24][i]}vh`, animationDelay: `${1 + i * 0.3}s` }}
             >
               <div className="h-full w-full overflow-hidden" style={{ containerType: "inline-size" }}>
-                <Poster film={films[n]} priority />
+                <Poster film={films[n]} />
                 <div className="absolute inset-0 bg-black/25" />
               </div>
             </div>

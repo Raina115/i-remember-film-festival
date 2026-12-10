@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { filmImageBase } from "@/config/media";
 import type { Film } from "@/data/films";
 
@@ -7,39 +7,24 @@ import type { Film } from "@/data/films";
  * otherwise a typographic placeholder composed in that film's palette and type.
  * (It is a placeholder, not an invented poster — it is labelled as such.)
  */
-export function Poster({
-  film,
-  className = "",
-  style,
-  priority = false,
-}: {
-  film: Film;
-  className?: string;
-  style?: CSSProperties;
-  priority?: boolean;
-}) {
+export function Poster({ film, className = "", style }: { film: Film; className?: string; style?: CSSProperties }) {
   const src = `${filmImageBase}/${film.slug}/${film.poster.file}`;
   const [ok, setOk] = useState<boolean | null>(null);
+  useEffect(() => {
+    const i = new Image();
+    i.onload = () => setOk(true);
+    i.onerror = () => setOk(false);
+    i.src = src;
+  }, [src]);
 
   const [c1, c2, c3] = film.theme.ph;
   const t = film.theme;
 
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`} style={style}>
-      {ok !== false && (
-        <img
-          src={src}
-          alt={`${film.title} — poster`}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
-          onLoad={() => setOk(true)}
-          onError={() => setOk(false)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${ok ? "opacity-100" : "opacity-0"}`}
-          draggable={false}
-        />
-      )}
-      {ok !== true && (
+      {ok ? (
+        <img src={src} alt={`${film.title} — poster`} className="h-full w-full object-cover" draggable={false} />
+      ) : (
         <div
           className={`relative h-full w-full ${t.fontClass}`}
           style={{
