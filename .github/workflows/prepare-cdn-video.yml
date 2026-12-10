@@ -3,6 +3,8 @@ name: Prepare CDN Web Trailer
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - ".github/cdn-video-trigger"
 
