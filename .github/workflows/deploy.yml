@@ -23,6 +23,8 @@ jobs:
 
       - name: Fast-start trailer for streaming
         run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
           ffmpeg -hide_banner -loglevel error -y \
             -i public/media/festival-trailer.mp4 \
             -c copy \
