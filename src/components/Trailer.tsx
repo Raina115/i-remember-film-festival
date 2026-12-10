@@ -96,8 +96,8 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
           if (e.currentTarget.error) setMissing(true);
         }}
       >
-        <source src={trailer.webm} type="video/webm" />
         <source src={trailer.mp4} type="video/mp4" />
+        <source src={trailer.webm} type="video/webm" />
       </video>
 
       {/* poster layer */}
