@@ -13,7 +13,9 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
   const vid = useRef<HTMLVideoElement>(null);
   const [posterOk, setPosterOk] = useState<boolean | null>(null);
   const [videoReady, setVideoReady] = useState(false);
-  const [started, setStarted] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -29,17 +31,39 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
     i.src = trailer.poster;
   }, []);
 
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const v = vid.current;
+    if (v && inView && v.readyState === 0) v.load();
+  }, [inView]);
+
   const play = useCallback(async () => {
     const v = vid.current;
-    if (!v) return;
-    setStarted(true);
+    if (!v || starting) return;
+    setStarting(true);
     try {
       await v.play();
     } catch {
+      setStarting(false);
       // no playable source (file not installed) or blocked
       if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setMissing(true);
     }
-  }, []);
+  }, [starting]);
 
   const toggle = () => {
     const v = vid.current;
@@ -62,7 +86,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
   };
 
   const fmt = (n: number) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
-  const showPoster = !started || missing;
+  const showPoster = !hasPlayed || missing;
 
   return (
     <div
@@ -74,15 +98,20 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
       <video
         ref={vid}
         className={`absolute inset-0 h-full w-full bg-black object-contain transition-opacity duration-1000 ${videoReady && !missing ? "opacity-100" : "opacity-0"}`}
-        preload="metadata"
+        preload={inView ? "auto" : "none"}
         playsInline
         onClick={toggle}
         onPlay={() => {
           setPlaying(true);
           wake();
         }}
+        onPlaying={() => {
+          setHasPlayed(true);
+          setStarting(false);
+        }}
         onPause={() => {
           setPlaying(false);
+          setStarting(false);
           setUiVisible(true);
         }}
         onEnded={() => {
@@ -104,7 +133,7 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
       <button
         type="button"
         aria-label="Play official festival trailer"
-        onClick={() => (missing ? undefined : play())}
+        onClick={() => (missing || starting ? undefined : play())}
         className={`absolute inset-0 block h-full w-full cursor-pointer text-left transition-opacity duration-1000 ${showPoster ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
         {posterOk ? (
@@ -137,9 +166,13 @@ export function Trailer({ tone = "dark", className = "" }: { tone?: "dark" | "em
         {!missing && (
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full border border-white/70 text-white backdrop-blur-[2px] transition duration-700 group-hover:scale-110 group-hover:border-white group-hover:bg-white/10 sm:h-24 sm:w-24">
-              <svg width="20" height="22" viewBox="0 0 20 22" className="ml-1" fill="currentColor" aria-hidden>
-                <path d="M0 0 L20 11 L0 22 Z" />
-              </svg>
+              {starting ? (
+                <span className="h-7 w-7 animate-spin rounded-full border-2 border-white/35 border-t-white" />
+              ) : (
+                <svg width="20" height="22" viewBox="0 0 20 22" className="ml-1" fill="currentColor" aria-hidden>
+                  <path d="M0 0 L20 11 L0 22 Z" />
+                </svg>
+              )}
             </span>
           </span>
         )}
