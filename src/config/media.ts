@@ -14,10 +14,16 @@
  */
 const videoCommit = "c7315ebc88b7f0fab1520b8ac5f04017f147ea15";
 
+/**
+ * Immutable media commit served by jsDelivr. The matching `media-v1` Git tag
+ * records this version in the repository. Update both values when images change.
+ */
+const mediaCommit = "06bb01a1ff8e212ff5e76df7f71af4fefb4397f5";
+
 export const trailer = {
   mp4: `https://cdn.jsdelivr.net/gh/Raina115/i-remember-film-festival@${videoCommit}/public/media/festival-trailer-cdn.mp4`,
   webm: "./media/festival-trailer.webm",
-  poster: "./images/festival-trailer-poster.jpg",
+  poster: `https://cdn.jsdelivr.net/gh/Raina115/i-remember-film-festival@${mediaCommit}/public/images/films/coco/01-opening-marigold-bridge.jpg`,
   label: "Official Festival Trailer",
   runtimeNote: "Trailer",
 };
@@ -31,12 +37,6 @@ export const trailer = {
 export const bilibili = {
   bvid: "BV1kGCHzdEQv",
 };
-
-/**
- * Immutable media commit served by jsDelivr. The matching `media-v1` Git tag
- * records this version in the repository. Update both values when images change.
- */
-const mediaCommit = "06bb01a1ff8e212ff5e76df7f71af4fefb4397f5";
 
 /** Base folder for every film's image in the pinned CDN commit. */
 export const filmImageBase = `https://cdn.jsdelivr.net/gh/Raina115/i-remember-film-festival@${mediaCommit}/public/images/films`;
